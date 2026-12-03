@@ -105,5 +105,6 @@ export const notYetBuiltRoutes = navGroups
         "/colors",
         "/sizes",
         "/orders",
+        "/settings",
       ].includes(to),
   );

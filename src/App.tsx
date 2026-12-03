@@ -19,6 +19,7 @@ import { OrderDetail } from "./pages/orders/OrderDetail";
 import { OrdersList } from "./pages/orders/OrdersList";
 import { ProductForm } from "./pages/products/ProductForm";
 import { ProductsList } from "./pages/products/ProductsList";
+import { Settings } from "./pages/settings/Settings";
 import { SizeForm } from "./pages/sizes/SizeForm";
 import { SizesList } from "./pages/sizes/SizesList";
 
@@ -58,6 +59,8 @@ export function App() {
               <Route path="/sizes" element={<SizesList />} />
               <Route path="/sizes/new" element={<SizeForm />} />
               <Route path="/sizes/:id/edit" element={<SizeForm />} />
+
+              <Route path="/settings" element={<Settings />} />
 
               {notYetBuiltRoutes.map((path) => (
                 <Route key={path} path={path} element={<ComingSoon />} />

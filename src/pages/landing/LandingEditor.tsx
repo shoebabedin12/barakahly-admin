@@ -113,6 +113,9 @@ export function LandingEditor() {
   const [error, setError] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [dirty, setDirty] = useState(false);
+  // Below 1100px the preview sits above the form; let it be folded away so
+  // the form is reachable on phones. Ignored on desktop (CSS).
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
     getLanding(id)
@@ -495,8 +498,16 @@ export function LandingEditor() {
           </Section>
         </div>
 
-        <aside className="landing-preview-wrap">
+        <aside className={`landing-preview-wrap ${previewOpen ? "" : "is-collapsed"}`}>
           <div className="landing-preview-label">Live preview</div>
+          <button
+            type="button"
+            className="btn-secondary landing-preview-toggle"
+            aria-expanded={previewOpen}
+            onClick={() => setPreviewOpen((v) => !v)}
+          >
+            {previewOpen ? "Hide live preview" : "Show live preview"}
+          </button>
           <LandingPreview
             categoryName={data.category.name}
             content={content}
@@ -504,6 +515,18 @@ export function LandingEditor() {
             products={data.products}
           />
         </aside>
+      </div>
+
+      {/* Phones/tablets: the header Save scrolls away on this long form. */}
+      <div className="landing-mobile-save">
+        {dirty ? (
+          <span className="landing-unsaved">Unsaved changes</span>
+        ) : (
+          savedAt && <span className="landing-saved">Saved ✓</span>
+        )}
+        <button type="button" className="btn-primary landing-save" onClick={handleSave} disabled={saving}>
+          {saving ? "Saving..." : "Save"}
+        </button>
       </div>
     </div>
   );
