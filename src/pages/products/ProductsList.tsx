@@ -190,7 +190,7 @@ export function ProductsList() {
                       <div className="product-thumb-placeholder" />
                     )}
                   </td>
-                  <td>{product.name}</td>
+                  <td className="cell-wrap">{product.name}</td>
                   <td style={{ fontFamily: "monospace", fontSize: 12 }}>{product.sku}</td>
                   <td>{product.category?.name ?? "—"}</td>
                   <td>

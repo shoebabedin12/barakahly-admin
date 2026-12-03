@@ -334,7 +334,7 @@ export function Dashboard() {
       </div>
 
       {/* Low stock + recent customers */}
-      <div className="dashboard-grid" style={{ marginTop: 20, gridTemplateColumns: "1fr 1fr" }}>
+      <div className="dashboard-grid dashboard-grid-even" style={{ marginTop: 20 }}>
         <div className="card" style={{ padding: 24 }}>
           <h3 className="section-title" style={{ marginBottom: 20 }}>
             Low Stock Products

@@ -35,13 +35,13 @@ export function LandingPagesList() {
       )}
 
       <div className="card">
-        <table className="data-table">
+        <table className="data-table landing-list-table">
           <thead>
             <tr>
               <th>Category</th>
-              <th>Theme</th>
+              <th className="landing-col-optional">Theme</th>
               <th>Landing page</th>
-              <th>Last updated</th>
+              <th className="landing-col-optional">Last updated</th>
               <th></th>
             </tr>
           </thead>
@@ -53,12 +53,14 @@ export function LandingPagesList() {
             )}
             {rows?.map((row) => (
               <tr key={row.category.id}>
-                <td style={{ paddingLeft: row.category.parentId ? 32 : 16 }}>
+                <td className="cell-wrap landing-col-name" style={{ paddingLeft: row.category.parentId ? 32 : 16 }}>
                   {row.category.parentId ? "⤷ " : ""}
-                  <strong>{row.category.name}</strong>
+                  <Link to={`/landing-pages/${row.category.id}`} className="landing-name-link">
+                    <strong>{row.category.name}</strong>
+                  </Link>
                   {!row.category.status && <span className="landing-muted"> (category inactive)</span>}
                 </td>
-                <td>
+                <td className="landing-col-optional">
                   {row.accent ? (
                     <span className="landing-swatch" style={{ background: row.accent }} title={row.accent} />
                   ) : (
@@ -74,7 +76,7 @@ export function LandingPagesList() {
                     <span className="landing-muted">Not designed</span>
                   )}
                 </td>
-                <td className="landing-muted">
+                <td className="landing-muted landing-col-optional">
                   {row.updatedAt ? new Date(row.updatedAt).toLocaleDateString() : "—"}
                 </td>
                 <td>
