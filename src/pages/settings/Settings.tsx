@@ -15,6 +15,7 @@ const TEXT_FIELDS = [
   "youtube",
   "whatsapp",
   "facebookPixelId",
+  "facebookDomainVerification",
   "gtmId",
   "clarityProjectId",
   "metaTitle",
@@ -157,6 +158,10 @@ export function Settings() {
 
       <Section title="Marketing & tracking">
         {field("facebookPixelId", "Facebook Pixel ID", { hint: "Tracks PageView, AddToCart and Purchase on the storefront." })}
+        {field("facebookDomainVerification", "Facebook domain verification", {
+          placeholder: '<meta name="facebook-domain-verification" content="..." />',
+          hint: "From Meta Business Manager > Brand safety > Domains > Meta-tag verification. Paste the code or the whole tag.",
+        })}
         {field("gtmId", "Google Tag Manager ID", { placeholder: "GTM-XXXXXXX" })}
         {field("clarityProjectId", "Microsoft Clarity project ID")}
         <TextField id="flashDealEndsAt" label="Flash deal ends at" type="datetime-local" value={flashDealEndsAt} onChange={setFlashDealEndsAt} hint="Drives the countdown on the home page. Leave blank to hide it." />

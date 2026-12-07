@@ -210,6 +210,7 @@ export interface StoreSettings {
   currency: string;
   facebook: string | null;
   facebookPixelId: string | null;
+  facebookDomainVerification: string | null;
   clarityProjectId: string | null;
   gtmId: string | null;
   instagram: string | null;
