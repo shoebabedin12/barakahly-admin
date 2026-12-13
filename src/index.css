@@ -471,6 +471,91 @@ body {
   color: var(--color-muted);
 }
 
+/* COD risk (couriers / fraud check) */
+.badge-risk-safe {
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--color-success);
+}
+
+.badge-risk-new {
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+}
+
+.badge-risk-warning {
+  background: rgba(200, 155, 60, 0.18);
+  color: #9a7420;
+}
+
+.badge-risk-risky {
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--color-danger);
+}
+
+.risk-reasons {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.risk-reasons li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.risk-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+.risk-dot-safe {
+  background: var(--color-success);
+}
+
+.risk-dot-new {
+  background: #2563eb;
+}
+
+.risk-dot-warning {
+  background: #c89b3c;
+}
+
+.risk-dot-risky {
+  background: var(--color-danger);
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  font-size: 13px;
+  margin: 0;
+}
+
+.kv-grid dt {
+  color: var(--color-muted);
+}
+
+.kv-grid dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.notice-success {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--color-success);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
 .empty-state {
   padding: 48px 16px;
   text-align: center;

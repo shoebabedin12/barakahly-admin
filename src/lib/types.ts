@@ -255,6 +255,10 @@ export interface OrderSummary {
   paymentStatus: PaymentStatus;
   orderStatus: OrderStatus;
   shippingAddress: string;
+  /** Set once the parcel is booked with a courier (Steadfast / Pathao). */
+  courier?: string | null;
+  courierConsignmentId?: string | null;
+  courierStatus?: string | null;
   createdAt: string;
 }
 

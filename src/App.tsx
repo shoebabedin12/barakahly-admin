@@ -29,6 +29,8 @@ import { PaymentMethodForm, PaymentMethodsList } from "./pages/payment-methods/P
 import { ReviewsList } from "./pages/reviews/Reviews";
 import { Security } from "./pages/security/Security";
 import { Settings } from "./pages/settings/Settings";
+import { CourierSettings } from "./pages/settings/CourierSettings";
+import { Blocklist } from "./pages/blocklist/Blocklist";
 import { ShippingZoneForm, ShippingZonesList } from "./pages/shipping-zones/ShippingZones";
 import { InvestmentForm, InvestmentsList } from "./pages/investments/Investments";
 import { NewsletterBatch, NewsletterCompose, NewsletterList, NewsletterLogs } from "./pages/newsletter/Newsletter";
@@ -100,6 +102,8 @@ export function App() {
               <Route path="/banners/:id/edit" element={<BannerForm />} />
 
               <Route path="/settings" element={<Settings />} />
+              <Route path="/settings/courier" element={<CourierSettings />} />
+              <Route path="/blocklist" element={<Blocklist />} />
               <Route path="/security" element={<Security />} />
 
               <Route path="/suppliers" element={<SuppliersList />} />

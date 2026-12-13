@@ -11,6 +11,7 @@ import {
   updatePaymentStatus,
 } from "../../lib/orders";
 import type { OrderDetail as OrderDetailType, OrderStatus, PaymentStatus } from "../../lib/types";
+import { CourierPanel } from "./CourierPanel";
 
 const ORDER_STATUSES: OrderStatus[] = ["pending", "processing", "shipped", "delivered", "cancelled"];
 const PAYMENT_STATUSES: PaymentStatus[] = ["pending", "paid", "failed", "refunded"];
@@ -230,6 +231,8 @@ export function OrderDetail() {
         </div>
 
         <div>
+          <CourierPanel orderId={orderId} onOrderChanged={load} />
+
           <div className="card" style={{ padding: 20, marginBottom: 20 }}>
             <h2 className="section-title">Update Status</h2>
             <div className="field">

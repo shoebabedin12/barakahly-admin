@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { RiskBadge } from "../../components/RiskBadge";
 import { StatusBadge } from "../../components/StatusBadge";
 import { ApiError } from "../../lib/api";
+import { COURIER_NAMES, type CourierProvider, couriersApi, type OrderRisk } from "../../lib/couriers";
 import { bulkUpdateOrderStatus, listOrders } from "../../lib/orders";
 import type { OrderStats, OrderStatus, OrderSummary } from "../../lib/types";
 
@@ -21,6 +23,8 @@ export function OrdersList() {
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [risks, setRisks] = useState<Record<number, OrderRisk>>({});
+  const [bookResult, setBookResult] = useState<string | null>(null);
 
   function load() {
     setError(null);
@@ -37,6 +41,12 @@ export function OrdersList() {
         setStats(res.stats);
         setLastPage(res.meta.lastPage);
         setSelected(new Set());
+        // COD risk badges; the list still works if this call fails.
+        if (res.data.length)
+          couriersApi
+            .risk(res.data.map((o) => o.id))
+            .then(setRisks)
+            .catch(() => setRisks({}));
       })
       .catch((err) => setError(err instanceof ApiError ? err.message : "Could not load orders."));
   }
@@ -69,6 +79,26 @@ export function OrdersList() {
       load();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Bulk update failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleBulkBook() {
+    if (selected.size === 0) return;
+    setBusy(true);
+    setError(null);
+    setBookResult(null);
+    try {
+      const res = await couriersApi.bulkBook(Array.from(selected));
+      const failures = res.results.filter((r) => !r.ok);
+      setBookResult(
+        `Booked ${res.booked} with Steadfast.` +
+          (failures.length ? ` Not booked: ${failures.map((f) => `${f.orderNumber} (${f.message})`).join("; ")}` : ""),
+      );
+      load();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Bulk booking failed.");
     } finally {
       setBusy(false);
     }
@@ -155,6 +185,7 @@ export function OrdersList() {
       </form>
 
       {error && <div className="form-error">{error}</div>}
+      {bookResult && <div className="notice-success">{bookResult}</div>}
 
       <div className="card">
         {selected.size > 0 && (
@@ -165,6 +196,9 @@ export function OrdersList() {
                 Mark {s}
               </button>
             ))}
+            <button className="btn-primary" disabled={busy} onClick={handleBulkBook}>
+              {busy ? "Working..." : "Book with Steadfast"}
+            </button>
           </div>
         )}
 
@@ -177,6 +211,8 @@ export function OrdersList() {
               <th>Total</th>
               <th>Order Status</th>
               <th>Payment</th>
+              <th>COD risk</th>
+              <th>Courier</th>
               <th>Date</th>
               <th></th>
             </tr>
@@ -199,6 +235,21 @@ export function OrdersList() {
                 </td>
                 <td>
                   <StatusBadge status={order.paymentStatus} />
+                </td>
+                <td>
+                  <RiskBadge risk={risks[order.id]} />
+                </td>
+                <td style={{ fontSize: 12 }}>
+                  {order.courier ? (
+                    <>
+                      {COURIER_NAMES[order.courier as CourierProvider] ?? order.courier}
+                      {order.courierStatus && (
+                        <div style={{ color: "var(--color-muted)" }}>{order.courierStatus}</div>
+                      )}
+                    </>
+                  ) : (
+                    <span style={{ color: "var(--color-muted)" }}>—</span>
+                  )}
                 </td>
                 <td>{new Date(order.createdAt).toLocaleDateString()}</td>
                 <td>

@@ -11,6 +11,7 @@ import {
   IconEnvelope,
   IconNewspaper,
   IconPhoto,
+  IconShieldCheck,
   IconRectangleStack,
   IconShoppingBag,
   IconSparkles,
@@ -61,6 +62,7 @@ export const navGroups: NavGroup[] = [
     children: [
       { title: "Orders", to: "/orders", icon: IconShoppingBag },
       { title: "Customers", to: "/customers", icon: IconUsers },
+      { title: "Phone Blocklist", to: "/blocklist", icon: IconShieldCheck },
       { title: "Coupons", to: "/coupons", icon: IconTicket },
       { title: "Reviews", to: "/reviews", icon: IconArchiveBox },
       { title: "Newsletter", to: "/newsletter", icon: IconEnvelope },
@@ -71,6 +73,7 @@ export const navGroups: NavGroup[] = [
     children: [
       { title: "Shipping Zones", to: "/shipping-zones", icon: IconTruck },
       { title: "Payment Methods", to: "/payment-methods", icon: IconCreditCard },
+      { title: "Courier", to: "/settings/courier", icon: IconTruck },
       { title: "Banners", to: "/banners", icon: IconPhoto },
       { title: "Blog Posts", to: "/blog", icon: IconNewspaper },
       { title: "Settings", to: "/settings", icon: IconCog6Tooth },
@@ -112,6 +115,8 @@ export const notYetBuiltRoutes = navGroups
         "/payment-methods",
         "/banners",
         "/settings",
+        "/settings/courier",
+        "/blocklist",
         "/suppliers",
         "/purchases",
         "/investments",
