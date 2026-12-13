@@ -547,6 +547,11 @@ body {
   word-break: break-word;
 }
 
+.btn-primary.btn-auto {
+  width: auto;
+  padding: 9px 20px;
+}
+
 .notice-success {
   background: rgba(22, 163, 74, 0.1);
   color: var(--color-success);

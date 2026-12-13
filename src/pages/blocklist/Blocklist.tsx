@@ -105,7 +105,7 @@ export function Blocklist() {
           <label htmlFor="blockReasonNew">Reason (optional)</label>
           <input id="blockReasonNew" maxLength={255} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
-        <button type="submit" className="btn-primary" disabled={busy}>
+        <button type="submit" className="btn-primary btn-auto" disabled={busy}>
           Add
         </button>
       </form>

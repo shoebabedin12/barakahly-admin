@@ -162,7 +162,7 @@ function AccountCard({ account, onSaved }: { account: CourierAccount; onSaved: (
       </div>
 
       <div style={{ display: "flex", gap: 8 }}>
-        <button type="submit" className="btn-primary" disabled={busy}>
+        <button type="submit" className="btn-primary btn-auto" disabled={busy}>
           {busy ? "Working..." : "Save"}
         </button>
         <button type="button" className="btn-secondary" disabled={busy || !credentialsSaved} onClick={test}>

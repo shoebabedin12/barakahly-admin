@@ -196,7 +196,7 @@ export function OrdersList() {
                 Mark {s}
               </button>
             ))}
-            <button className="btn-primary" disabled={busy} onClick={handleBulkBook}>
+            <button className="btn-primary btn-auto" disabled={busy} onClick={handleBulkBook}>
               {busy ? "Working..." : "Book with Steadfast"}
             </button>
           </div>

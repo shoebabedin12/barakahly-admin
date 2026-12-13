@@ -216,7 +216,7 @@ function RiskCard({ data, onChanged }: { data: CourierPanelData; onChanged: () =
                 <input id="blockReason" value={blockReason} maxLength={255} onChange={(e) => setBlockReason(e.target.value)} />
               </div>
               <div style={{ display: "flex", gap: 8 }}>
-                <button type="button" className="btn-primary" disabled={busy} onClick={saveBlock}>
+                <button type="button" className="btn-primary btn-auto" disabled={busy} onClick={saveBlock}>
                   {busy ? "Saving..." : "Save"}
                 </button>
                 <button type="button" className="btn-secondary" disabled={busy} onClick={() => setShowBlock(false)}>
@@ -440,7 +440,7 @@ function BookForm({
           <Link to="/settings/courier">Settings &gt; Courier</Link>.
         </p>
       ) : !open ? (
-        <button type="button" className="btn-primary" onClick={() => setOpen(true)}>
+        <button type="button" className="btn-primary btn-auto" onClick={() => setOpen(true)}>
           Send to courier
         </button>
       ) : (
@@ -523,7 +523,7 @@ function BookForm({
             <input id="courierNote" value={note} onChange={(e) => setNote(e.target.value)} />
           </div>
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="submit" className="btn-primary" disabled={busy || !provider}>
+            <button type="submit" className="btn-primary btn-auto" disabled={busy || !provider}>
               {busy ? "Booking..." : `Book with ${provider ? COURIER_NAMES[provider] : "courier"}`}
             </button>
             <button type="button" className="btn-secondary" disabled={busy} onClick={() => setOpen(false)}>
