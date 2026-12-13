@@ -348,6 +348,14 @@ body {
   color: var(--color-primary);
 }
 
+/* .btn-primary is full width for forms; a header action ("+ Create order") isn't. */
+.page-header .btn-primary {
+  width: auto;
+  padding: 10px 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .btn-secondary {
   padding: 9px 16px;
   border-radius: 999px;
