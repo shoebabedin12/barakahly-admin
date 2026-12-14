@@ -147,6 +147,10 @@ export interface Banner {
   buttonLink: string | null;
   sortOrder: number;
   status: boolean;
+  /** ISO time (UTC) from which the banner shows; null = no start limit. */
+  startsAt: string | null;
+  /** ISO time (UTC) after which the banner hides itself; null = never. */
+  endsAt: string | null;
 }
 
 export interface BannerInput {
@@ -157,6 +161,9 @@ export interface BannerInput {
   buttonLink: string;
   sortOrder: string;
   status: boolean;
+  /** ISO time (UTC) or "" for no limit. */
+  startsAt: string;
+  endsAt: string;
 }
 
 function bannerForm(input: BannerInput, image: File | null) {
